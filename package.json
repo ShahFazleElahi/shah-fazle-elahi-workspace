@@ -1,0 +1,159 @@
+{
+  "name": "workspace",
+  "displayName": "Shah Fazle Elahi Workspace",
+  "description": "Local project launcher with GitHub, Vercel and Neon status monitoring.",
+  "version": "1.2.0",
+  "publisher": "shahfazleelahi",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:sfeWorkspace.projects"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "sfeWorkspace.open",
+        "title": "SFE Workspace: Open Dashboard"
+      },
+      {
+        "command": "sfeWorkspace.credentials",
+        "title": "SFE Workspace: Configure API Credentials"
+      },
+      {
+        "command": "sfeWorkspace.clearCredentials",
+        "title": "SFE Workspace: Clear API Credentials"
+      },
+      {
+        "command": "sfeWorkspace.refresh",
+        "title": "Refresh Projects",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "sfeWorkspace.projectOpen",
+        "title": "Open Project"
+      },
+      {
+        "command": "sfeWorkspace.testAll",
+        "title": "SFE Workspace: Test All Neon Databases"
+      }
+    ],
+    "configuration": {
+      "title": "SFE Workspace",
+      "properties": {
+        "sfeWorkspace.roots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "~/Downloads"
+          ],
+          "scope": "application",
+          "description": "Directories containing project folders (one level deep)."
+        },
+        "sfeWorkspace.autoOpen": {
+          "type": "boolean",
+          "default": true,
+          "scope": "application",
+          "description": "Open the Workspace sidebar and dashboard at startup in empty windows."
+        },
+        "sfeWorkspace.refreshMinutes": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 60,
+          "default": 5,
+          "scope": "application",
+          "description": "Refresh interval while dashboard is visible."
+        },
+        "sfeWorkspace.vercelTeamIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "application",
+          "description": "Additional Vercel team IDs to search (team_...)."
+        },
+        "sfeWorkspace.neonOrganizationIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "application",
+          "description": "Additional Neon organization IDs to search."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "sfe-workspace",
+          "title": "SFE Workspace",
+          "icon": "icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "sfe-workspace": [
+        {
+          "id": "sfeWorkspace.projects",
+          "name": "SFE Workspace",
+          "icon": "icon.svg",
+          "type": "webview"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "sfeWorkspace.open",
+          "when": "view == sfeWorkspace.projects",
+          "group": "navigation@1"
+        },
+        {
+          "command": "sfeWorkspace.refresh",
+          "when": "view == sfeWorkspace.projects",
+          "group": "navigation@2"
+        }
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shahfazleelahi/shah-fazle-elahi-workspace.git"
+  },
+  "keywords": [
+    "workspace",
+    "github",
+    "vercel",
+    "neon",
+    "postgresql",
+    "project-manager"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node --check extension.js && node --check monitoring.js",
+    "package": "npx --yes @vscode/vsce package --no-dependencies --out shah-fazle-elahi-workspace-1.2.0.vsix"
+  },
+  "homepage": "https://github.com/shahfazleelahi/shah-fazle-elahi-workspace#readme",
+  "bugs": {
+    "url": "https://github.com/shahfazleelahi/shah-fazle-elahi-workspace/issues"
+  }
+}

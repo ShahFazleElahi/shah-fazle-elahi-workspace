@@ -1,0 +1,13 @@
+.git/**
+.github/**
+.vscode/**
+test/**
+.gitignore
+.vscodeignore
+*.vsix
+node_modules/**
+.env*
+.vercel/**
+
+.github/ISSUE_TEMPLATE/**
+.github/pull_request_template.md

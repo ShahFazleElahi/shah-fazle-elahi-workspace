@@ -1,0 +1,16 @@
+node_modules/
+*.vsix
+.env
+.env.*
+!.env.example
+.vercel/
+*.pem
+*.key
+*.log
+.DS_Store
+
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+coverage/

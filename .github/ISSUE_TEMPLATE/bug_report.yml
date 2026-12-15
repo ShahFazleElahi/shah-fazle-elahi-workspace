@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible problem with SFE Workspace
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: Do not include tokens, database URLs, .env contents, private paths or repository names. Report vulnerabilities privately using SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: Extension version and VS Code version
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce (use dummy project data)
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized logs or screenshots (optional)
