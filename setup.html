@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Shah Fazle Elahi Workspace - Setup Guide</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Shah Fazle Elahi Workspace - Setup Guide</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#setup-guide" id="toc-setup-guide">Setup guide</a>
+<ul>
+<li><a href="#1-prerequisites" id="toc-1-prerequisites">1.
+Prerequisites</a></li>
+<li><a href="#2-install-the-extension"
+id="toc-2-install-the-extension">2. Install the extension</a></li>
+<li><a href="#3-project-folders" id="toc-3-project-folders">3. Project
+folders</a></li>
+<li><a href="#4-configure-github" id="toc-4-configure-github">4.
+Configure GitHub</a></li>
+<li><a href="#5-configure-vercel" id="toc-5-configure-vercel">5.
+Configure Vercel</a></li>
+<li><a href="#6-configure-neon-api" id="toc-6-configure-neon-api">6.
+Configure Neon API</a></li>
+<li><a href="#7-sql-connection-tests-without-editing-envlocal"
+id="toc-7-sql-connection-tests-without-editing-envlocal">7. SQL
+connection tests without editing .env.local</a></li>
+<li><a href="#8-local-development-and-tests"
+id="toc-8-local-development-and-tests">8. Local development and
+tests</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="setup-guide">Setup guide</h1>
+<h2 id="1-prerequisites">1. Prerequisites</h2>
+<p>Install desktop Visual Studio Code and Git. On Ubuntu, for Neon SQL
+testing:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt update</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install <span class="at">-y</span> git postgresql-client ca-certificates</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">code</span> <span class="at">--version</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--version</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">psql</span> <span class="at">--version</span></span></code></pre></div>
+<p>On macOS or Windows, install Git and PostgreSQL command-line tools
+using your preferred package manager or PostgreSQL installer. Ensure
+<code>psql</code> is on the VS Code process PATH and a trusted CA root
+is configured for libpq <code>verify-full</code> mode. Restart VS Code
+after changing PATH.</p>
+<h2 id="2-install-the-extension">2. Install the extension</h2>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/Downloads</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">code</span> <span class="at">--install-extension</span> shah-fazle-elahi-workspace-1.2.0.vsix <span class="at">--force</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">code</span> <span class="at">--list-extensions</span> <span class="at">--show-versions</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-i</span> shahfazleelahi</span></code></pre></div>
+<p>Or use the VS Code Command Palette: <strong>Extensions: Install from
+VSIX...</strong>. Version 1.2.0 updates v1.1.0 using the same extension
+ID; uninstalling is not necessary. If another welcome-page extension
+opens at startup, disable it in Extensions. Run <strong>Developer:
+Reload Window</strong> and click the SFE Workspace icon.</p>
+<h2 id="3-project-folders">3. Project folders</h2>
+<p>Open <strong>Preferences: Open User Settings (JSON)</strong> and
+merge the settings in README.md with your existing settings. You can
+also add a root using the sidebar settings. For example,
+<code>~/Projects</code> containing
+<code>~/Projects/storefront/package.json</code> is detected; a nested
+project two levels down is not. Add its parent as another root. No
+hardcoded personal username or machine path is required. On Windows use
+paths like <code>C:/Users/YourName/Projects</code>.</p>
+<h2 id="4-configure-github">4. Configure GitHub</h2>
+<ol type="1">
+<li>Go to <a
+href="https://github.com/settings/personal-access-tokens/new">https://github.com/settings/personal-access-tokens/new</a>.</li>
+<li>Create a fine-grained token; give it a descriptive name and an
+expiry. Select your own account or an authorized organization and only
+the repositories you want monitored.</li>
+<li>Grant repository <strong>Contents: Read-only</strong> (Metadata is
+normally implicit). No write permissions are needed. Organization policy
+may require approval.</li>
+<li>In VS Code, run <strong>SFE Workspace: Configure API
+Credentials</strong>, select <code>github</code>, paste the token in the
+masked field, then refresh. Without a token, public repositories are
+subject to anonymous API limits.</li>
+<li><code>HTTP 403</code> can mean rate limit, organization policy, or
+lack of permission; <code>HTTP 401</code> generally suggests invalid
+authentication. Check token access and expiry.</li>
+</ol>
+<h2 id="5-configure-vercel">5. Configure Vercel</h2>
+<ol type="1">
+<li>Visit <a
+href="https://vercel.com/account/tokens">https://vercel.com/account/tokens</a>.
+Create a token restricted to the appropriate scope and expiry where
+possible. Vercel tokens may have more privileges than this extension
+needs; the extension uses GET requests only.</li>
+<li>Save it with the same VS Code command, choosing
+<code>vercel</code>.</li>
+<li>Refresh. Projects with local links or a unique exact GitHub
+repository match are discovered automatically in accessible scopes.</li>
+<li>If a project lives in another team, add its <code>team_...</code> ID
+in <code>sfeWorkspace.vercelTeamIds</code>. Existing
+<code>.vercel/project.json</code> can supply the team ID too. If
+necessary use card <code>...</code> → <strong>Link Vercel
+project</strong> to select a catalog project or enter the project/team
+IDs manually.</li>
+<li>A READY latest production deployment does not guarantee website
+uptime. Hover over the row for active deployment state and timestamp.
+Open Live only when an active URL is available.</li>
+</ol>
+<h2 id="6-configure-neon-api">6. Configure Neon API</h2>
+<ol type="1">
+<li>Open <a
+href="https://console.neon.tech/">https://console.neon.tech/</a> and
+create an API key in account or organization settings with appropriate
+access. Some keys have broader capabilities than required here; keep the
+key secret.</li>
+<li>Save it via <strong>SFE Workspace: Configure API
+Credentials</strong> → <code>neon</code>.</li>
+<li>Add any needed organization IDs to
+<code>sfeWorkspace.neonOrganizationIds</code>, then refresh.</li>
+<li>Mapping order: manual selection; <code>NEON_PROJECT_ID</code> in a
+local env file; exact Neon endpoint label match (pooled and direct);
+name suggestion. A name suggestion does not become a link until you
+select it via card <code>...</code> → <strong>Link Neon
+project</strong>. For redacted URLs, manually confirm the mapping
+against the Neon console.</li>
+<li>Compute <code>idle</code> is normal for a suspended database.
+API-linked status is not SQL Connected.</li>
+</ol>
+<h2 id="7-sql-connection-tests-without-editing-envlocal">7. SQL
+connection tests without editing .env.local</h2>
+<p>The extension reads <code>.env</code>, <code>.env.production</code>,
+<code>.env.local</code>, <code>.env.production.local</code> in that
+order (later values override earlier). It tries supported keys in order:
+<code>DATABASE_URL</code>, <code>POSTGRES_URL</code>,
+<code>POSTGRES_PRISMA_URL</code>, <code>DATABASE_URL_UNPOOLED</code>,
+<code>POSTGRES_URL_NON_POOLING</code>, <code>DIRECT_URL</code>. Invalid
+values are skipped when another valid Neon URL exists. Values such as
+redacted Vercel secrets are not valid PostgreSQL URLs.</p>
+<p>If no valid URL exists:</p>
+<ol type="1">
+<li>In Neon console, select the correct project, branch, database and
+role, then use Connect to copy the connection URL. Use a least-privilege
+database role when available.</li>
+<li>In your project card, click <code>...</code> → <strong>Set Neon SQL
+credentials</strong> → <strong>Save connection URL</strong>. Paste into
+the masked field. This stores the URL in VS Code SecretStorage and does
+not alter <code>.env.local</code>, production deployments, or database
+data.</li>
+<li>Refresh and click <code>...</code> → <strong>Test Neon
+connection</strong>. Confirm the prompt. Only a successful read-only
+<code>SELECT 1</code> shows Connected. A test can wake compute and incur
+usage.</li>
+<li>Use <strong>SFE Workspace: Test All Neon Databases</strong> or the
+button in the Neon databases view to test all configured projects, with
+confirmation and limited concurrency.</li>
+<li>Remove a saved URL through the same card menu. Provider token
+clearing does not remove per-project SQL URLs.</li>
+</ol>
+<p>Troubleshooting:</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Invalid or redacted URL</td>
+<td>Save a valid Neon connection URL privately</td>
+</tr>
+<tr>
+<td>Install psql to test</td>
+<td>Install client and restart VS Code</td>
+</tr>
+<tr>
+<td>Authentication failed</td>
+<td>Verify database role and credentials in Neon</td>
+</tr>
+<tr>
+<td>TLS verification failed</td>
+<td>Configure trusted CA certificates; do not disable TLS
+verification</td>
+</tr>
+<tr>
+<td>DNS resolution failed</td>
+<td>Check the Neon endpoint and network DNS</td>
+</tr>
+<tr>
+<td>Connection timeout</td>
+<td>Check network access, port and Neon status</td>
+</tr>
+<tr>
+<td>API linked but not connected</td>
+<td>Run SQL test; API access alone does not verify SQL</td>
+</tr>
+<tr>
+<td>Multiple matches</td>
+<td>Confirm the correct project using manual mapping</td>
+</tr>
+</tbody>
+</table>
+<p>Do not paste provider keys, SQL URLs, passwords or private
+<code>.env</code> contents into issue reports or chat. The extension
+does not need a database or cloud deployment of its own.</p>
+<h2 id="8-local-development-and-tests">8. Local development and
+tests</h2>
+<p>Install Node.js 22+ and npm. Open the extracted source folder, run
+<code>npm run check</code> and <code>npm test</code>, then press F5 to
+launch the development host. <code>npm run package</code> invokes
+official VSCE and writes the named VSIX. See RELEASE.md for GitHub
+upload and release steps.</p>
+</body>
+</html>

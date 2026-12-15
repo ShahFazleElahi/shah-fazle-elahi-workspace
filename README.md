@@ -97,3 +97,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [CHANGELOG.m
 ## License
 
 MIT © Shah Fazle Elahi. See [LICENSE](LICENSE).
+
+## HTML Setup Guide
+
+[Download HTML Setup Guide](setup.html)
